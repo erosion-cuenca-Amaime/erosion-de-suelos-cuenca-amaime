@@ -1,0 +1,26 @@
+# Datos de entrada de terceros (parcelas, tesis) -- no se publican
+/Entrada/
+
+# Salidas intermedias (descargas de Earth Engine; algunos archivos superan 100 MB)
+/Salida/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Credenciales y configuracion local
+.env
+*.credentials
+**/settings.local.json
+
+# Respaldos
+*.bak*
+*_BACKUP*
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,29 @@
+07_KRIGING_FACTOR_C_Y_CORRELACIONES
+====================================
+Carpeta nueva y aparte. No se modifico ni sobrescribio ningun archivo de las demas carpetas.
+
+1) KRIGING DEL FACTOR C (cobertura CVC)
+   - Fuente: columna 'Factor de Cultivos' de Cuenca Amaime Tesis Dayana.xlsx (117 parcelas).
+   - Metodo: kriging ordinario; modelo de variograma elegido por validacion cruzada
+     (leave-one-out) entre esferico / exponencial / gaussiano -> gaussiano.
+   - Raster: celda de 10 m (escala de trabajo 1:25.000), EPSG:3115, alineado a la grilla de 30 m
+     del proyecto, recortado al poligono Cuenca_Amaime.geojson. Valores acotados a [0, 1].
+   - RASTER/Factor_C_CVC_kriging_10m_esc25000.tif      (Factor C)
+   - RASTER/Factor_C_CVC_kriging_varianza_10m.tif      (varianza del kriging = incertidumbre)
+   - MAPAS/  mapa y grafico de variograma + validacion cruzada
+   - ESTADISTICAS/, TABLAS/  validacion cruzada por modelo y por parcela
+   LIMITACION: la estructura espacial es debil (efecto pepita ~83% del sill; r de validacion
+   cruzada = 0.38), por eso la superficie kriging es casi plana (0.057-0.114) y no reproduce los
+   valores extremos de las parcelas (C = 0.3, 0.5, 1.0).
+
+2) CORRELACIONES POR ANIO (2021-2025)  ->  CORRELACIONES/
+   01_estatica_Dayana/                       R, K, LS, C, P y A de la ecuacion estatica.
+   02_dinamica_por_anio_enfoqueA_mediana80/  A dinamico con NDVI y con EVI, un archivo por anio.
+   03_dinamica_por_anio_enfoqueB_10pct/      idem con imagenes <=10% de nubosidad (con huecos).
+   04_comparacion_estatica_vs_dinamica/      matriz A estatica vs A_NDVI_anio y A_EVI_anio + resumen.
+   Metodo: Shapiro-Wilk por variable; Spearman porque no hay normalidad.
+   A dinamico anual (por parcela) = suma mensual de R_mes * K * LS * C_mes * P, con K, LS y P
+   iguales a los de la ecuacion estatica (solo cambian R, de CHIRPS mensual, y C, de NDVI/EVI).
+   C_mes = clip((1 - indice)/2, 0, 1). El anio solo se calcula si la parcela tiene los 12 meses
+   con dato (por eso el enfoque B tiene menos parcelas: 36 a 117 segun el anio).
+   TABLAS/ contiene los valores por parcela y anio de ambos enfoques.
